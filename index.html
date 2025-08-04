@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الاختبار</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>مرحباً بك في تطبيق الاختبار</h1>
+            <p>يرجى إدخال اسمك:</p>
+            <input type="text" id="user-name" placeholder="اسمك" maxlength="20" autocomplete="off" />
+            <p>اختر فئة الأسئلة:</p>
+            <div class="category-buttons">
+                <button class="category-btn" data-category="religious">دينية</button>
+                <button class="category-btn" data-category="sports">رياضية</button>
+                <button class="category-btn" data-category="general">ثقافة عامة</button>
+            </div>
+            <button id="start-quiz-btn" class="start-btn" disabled>ابدأ</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="category-display">
+                    <span id="current-category">الفئة: </span>
+                </div>
+                <div class="timer-container">
+                    <span>الوقت المتبقي: </span>
+                    <span id="timer">30</span>
+                </div>
+                <div class="score-display">
+                    <span>النقاط: </span>
+                    <span id="current-score">0</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">السؤال يظهر هنا</h2>
+                <div class="options-container">
+                    <button class="option-btn" data-index="0">الخيار الأول</button>
+                    <button class="option-btn" data-index="1">الخيار الثاني</button>
+                    <button class="option-btn" data-index="2">الخيار الثالث</button>
+                    <button class="option-btn" data-index="3">الخيار الرابع</button>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h1>انتهى الاختبار!</h1>
+            <div class="results-summary">
+                <h2>النتيجة النهائية</h2>
+                <div class="score-result">
+                    <span>النقاط: </span>
+                    <span id="final-score">0</span>
+                    <span>/</span>
+                    <span id="total-questions">10</span>
+                </div>
+                <div class="percentage">
+                    <span id="percentage">0%</span>
+                </div>
+                <div class="performance-message" id="performance-message">
+                    أداء ممتاز!
+                </div>
+                <div class="user-greeting" id="user-greeting"></div>
+            </div>
+            <button id="restart-btn" class="restart-btn">إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="correct-sound" preload="auto">
+        <source src="sounds/correct.wav" type="audio/wav">
+    </audio>
+    <audio id="wrong-sound" preload="auto">
+        <source src="sounds/wrong.wav" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html> 
